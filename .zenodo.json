@@ -1,0 +1,33 @@
+{
+  "title": "Quantitative Monsky Problem (n = 9): Certified 17.54x Improved Upper Bound and Exact Fixed-Topology Minimax Proof",
+  "upload_type": "software",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "zjuJwkl (wj2007123)"
+    }
+  ],
+  "keywords": [
+    "Monsky theorem",
+    "Quantitative Monsky problem",
+    "discrete geometry",
+    "computational geometry",
+    "triangle dissection",
+    "computer-assisted proof",
+    "interval arithmetic",
+    "symbolic computation"
+  ],
+  "description": "Machine-certified 17.54x improved upper bound Delta(9) <= r_* = 0.00000726005590512509153342794756355581288129388358... for the Quantitative Monsky Problem (n = 9 triangles), improving upon the September 2026 tilted-strip bound r_9 = 0.000127349686... of M. Li (arXiv:2609.22693). Includes: (1) a zero-dependency Python standard-library exact rational verifier (verify_world_record_standalone.py, < 5 ms); (2) a pure-algebra Q(r_*) certification of the irreducible degree-15 minimal polynomial P_15(r) = 0; (3) an exact rational interval proof of the fixed-topology minimax and area-vector rigidity theorem (5H + 4L); and (4) multithreaded C++17 exhaustive screening of all 7,423,801 unique topologies across N in {8, 9, 10, 11} plus 40-start anti-miss re-scans.",
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2609.22693",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1708.02891",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
+}

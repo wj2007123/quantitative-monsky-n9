@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Quantitative Monsky Problem (n = 9): Certified 17.54x Improved Upper Bound and Exact Fixed-Topology Minimax Proof"
+message: "If you use this software, exact certificates, or dissection coordinates in your research, please cite it as below."
+type: software
+authors:
+  - name: "zjuJwkl (wj2007123)"
+repository-code: "https://github.com/wj2007123/quantitative-monsky-n9"
+url: "https://github.com/wj2007123/quantitative-monsky-n9"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-16"
+keywords:
+  - Monsky theorem
+  - quantitative Monsky problem
+  - discrete geometry
+  - triangle dissection
+  - computer-assisted proof
+  - exact algebraic certification
+  - interval arithmetic
+abstract: >-
+  Machine-certified 17.54x improved upper bound Delta(9) <= r_* =
+  0.00000726005590512509153342794756355581288129388358... for the Quantitative
+  Monsky Problem (nine triangles), improving upon the tilted-strip bound
+  r_9 = 0.000127349686... of arXiv:2609.22693. Includes a zero-dependency
+  exact rational verifier, a zero-floating-point pure-algebra certification
+  over Q(r_*) for the irreducible degree-15 minimal polynomial P_15(r) = 0,
+  an exact rational interval proof of the fixed-topology minimax and
+  area-vector rigidity theorem, and multithreaded C++ exhaustive screening of
+  all 7,423,801 unique non-isomorphic topologies across skeleton layers
+  N in {8, 9, 10, 11} (OEIS A000109).
