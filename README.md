@@ -1,6 +1,6 @@
 # Quantitative Monsky Problem ($n = 9$): Certified $17.54\times$ Upper Bound, Fixed-Topology Minimax, and Pure-Integer Elimination of $2.33\text{M}$ Topologies
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25288391.svg)](https://doi.org/10.5281/zenodo.25288391)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25293872.svg)](https://doi.org/10.5281/zenodo.25293872)
 
 **English** | [简体中文](README_zh.md)
 
@@ -218,7 +218,7 @@ If you use this software, exact algebraic certificates, or dissection coordinate
   year         = 2026,
   publisher    = {Zenodo},
   version      = {v2.0.0},
-  doi          = {10.5281/zenodo.25288391},
-  url          = {https://doi.org/10.5281/zenodo.25288391}
+  doi          = {10.5281/zenodo.25293872},
+  url          = {https://doi.org/10.5281/zenodo.25293872}
 }
 ```

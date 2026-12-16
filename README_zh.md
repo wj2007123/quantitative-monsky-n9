@@ -1,6 +1,6 @@
 # 定量 Monsky 问题（$n = 9$）：经精确认证的 $17.54\times$ 上界突破、固定拓扑极小极大与 233 万拓扑纯整数严格排除
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25288391.svg)](https://doi.org/10.5281/zenodo.25288391)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25293872.svg)](https://doi.org/10.5281/zenodo.25293872)
 
 [English](README.md) | **简体中文**
 
@@ -191,7 +191,7 @@ P_15(r) = 1762174503485440 r^15 + 9384905784950784 r^14 - 1450028572016640 r^13
   year         = 2026,
   publisher    = {Zenodo},
   version      = {v2.0.0},
-  doi          = {10.5281/zenodo.25288391},
-  url          = {https://doi.org/10.5281/zenodo.25288391}
+  doi          = {10.5281/zenodo.25293872},
+  url          = {https://doi.org/10.5281/zenodo.25293872}
 }
 ```

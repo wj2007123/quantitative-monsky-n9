@@ -6,9 +6,9 @@ authors:
   - family-names: "Ji"
     given-names: "Wangkailai"
     affiliation: "Zhejiang University"
-doi: "10.5281/zenodo.25288391"
+doi: "10.5281/zenodo.25293872"
 repository-code: "https://github.com/wj2007123/quantitative-monsky-n9"
-url: "https://doi.org/10.5281/zenodo.25288391"
+url: "https://doi.org/10.5281/zenodo.25293872"
 license: MIT
 version: "v2.0.0"
 date-released: "2026-12-16"
