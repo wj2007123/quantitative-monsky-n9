@@ -18,6 +18,19 @@ docs/
 
 # Large intermediate search checkpoints & raw hit dumps
 results/*.jsonl
+!results/cert_exact_N8_R100000.jsonl
+!results/cert_exact_N9_ovf_R100000.jsonl
+!results/cert_exact_N10_B4_R100000.jsonl
+!results/cert_exact_N10_B5_R100000.jsonl
+!results/cert_exact_N10_B6_R100000.jsonl
+!results/cert_exact_N10_B7_R100000.jsonl
+!results/cert_exact_N11_B10_R100000.jsonl
+!results/cert_exact_N11_B11_R100000.jsonl
+!results/resolved_py_N9.jsonl
+!results/resolved_py_N10_B4.jsonl
+!results/resolved_py_N10_B5.jsonl
+!results/resolved_py_N10_B6.jsonl
+!results/resolved_py_N10_B7.jsonl
 results/wave*_leaderboard.json
 results/WORLD_RECORD_CERTIFIED_*.json
 !results/WORLD_RECORD_CERTIFIED_cpp_N11_B8_t3_g2431_0.json

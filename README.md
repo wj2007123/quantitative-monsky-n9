@@ -1,4 +1,4 @@
-# Quantitative Monsky Problem ($n = 9$): Certified $17.54\times$ Upper-Bound Improvement
+# Quantitative Monsky Problem ($n = 9$): Certified $17.54\times$ Upper Bound, Fixed-Topology Minimax, and Pure-Integer Elimination of $2.33\text{M}$ Topologies
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25288391.svg)](https://doi.org/10.5281/zenodo.25288391)
 
@@ -6,7 +6,7 @@
 
 ![Comparison between previous best tilted-strip bound and new certified record](results/figures/world_record_comparison.png)
 
-Machine-certified algebraic upper bound, exact fixed-topology minimax & rigidity proof, and exhaustive 4-layer planar-skeleton screening for the **Quantitative Monsky Problem at $n = 9$**:
+Machine-certified algebraic upper bound, exact fixed-topology minimax & rigidity proof, and **100% zero-floating-point pure-integer 7D interval lower-bound elimination** (2,326,091 non-isomorphic topologies Q.E.D.) for the **Quantitative Monsky Problem at $n = 9$**:
 
 $$\Delta(9) = \min_{D \in \mathcal{D}_9} \left(\max_i a_i - \min_i a_i\right)$$
 
@@ -29,7 +29,34 @@ $$\Delta(9) \le r_* = \mathbf{0.000007260055905125091533427947563555812881293883
 | Minimal Polynomial | Irreducible degree 4 over $\mathbb{Q}$ | **Irreducible degree 15 over $\mathbb{Q}$** |
 | Fixed-Topology Minimax | Proven exact ($r_9$) | **Proven exact ($r_*$) + unique area-vector rigidity** |
 
-> **Rigorous Scope Statement:** Both the upper bound $\Delta(9) \le r_*$ and the exact fixed-topology minimax & area-vector rigidity theorem within `cpp_N11_B8_t3_g2431_0` are **100% formally certified with zero floating-point trust**. Global optimality $\Delta(9) = r_*$ across all topologies remains a strong computational conjecture supported by exhaustive numerical screening of all **7,423,801** unique topologies across $N \in \{8,9,10,11\}$ plus a **40-start** deep re-scan (proving the global lower bound $\Delta(9) \ge r_*$ rigorously would require 7D exact rational interval elimination across all layers).
+> **Rigorous Scope Statement (v2.0.0):** The following three results are **100% formally certified with zero floating-point trust**: (1) the upper bound $\Delta(9) \le r_* = 7.2600559\ldots \times 10^{-6}$ ($17.54\times$ smaller than `arXiv:2609.22693`); (2) the exact fixed-topology minimax & area-vector rigidity theorem within `cpp_N11_B8_t3_g2431_0`; and (3) **NEW in v2.0.0**: pure-integer 7D Schur-complement interval elimination of **2,326,091** unique topologies across all of $N=8$ ($j=3$), $N=9$ ($j=2$), $N=10$ ($j=1$), and $N=11$ with $t \in \{0,1\}$ at threshold $R \le 1/100000$, rigorously proving that **every global minimizer of $\Delta(9)$ must satisfy $j = 0$ ($N=11$, zero free interior vertices) and $t \ge 2$ (at least two interior T-junctions)**, and that **all edge-to-edge triangulations ($t=0$) are strictly suboptimal**. Only the final frontier $N=11, B \in \{4..9\}$ ($t \in \{2..7\}$) remains to complete the full global lower bound $\Delta(9) \ge r_*$ (currently supported by exhaustive numerical screening + 40-start deep re-scans).
+
+---
+
+## Pure-Integer Exact Global Lower-Bound Elimination (New in `v2.0.0`)
+
+Using a **100% zero-floating-point 128-bit integer (`__int128`) 7D multiaffine Schur-complement interval engine** (`src/cpp/prove_interval_n9.cpp`, with 64-bit `uint64_t` dyadic depth guards + exact collinear T-junction chain bijection) paired with an **independent arbitrary-precision Python `int` fallback & bit-exact auditor** (`src/verify_interval_cert_py.py`), we rigorously eliminated **2,326,091 unique topologies** (**122,751,417 exact 7D dyadic boxes**, zero unresolved):
+
+| Certified Layer (OEIS A000109) | Unique Topologies | Threshold | C++ 128-bit Eliminated | Python `int` Fallback | Unresolved | Exact 7D Boxes |
+|---|---:|---|---:|---:|---:|---:|
+| $N=8$ ($j=3, B\in\{4,5\}$, 50 graphs) | 473 | $R \le 1/3000$ & $1/100000$ | 473 | 0 | **0** | 112,649 |
+| $N=9$ ($j=2, B\in\{4..7\}$, 233 graphs) | 77,208 | $R \le 1/50000$ & $1/100000$ | 77,207 | 1 / 1 | **0** | 7,226,148 |
+| $N=10$ ($j=1, B\in\{4..9\}$, 1,249 graphs) | 2,219,319 | $R \le 1/100000$ | 2,219,171 | 148 / 148 | **0** | 113,001,523 |
+| $N=11, B=11$ ($j=0, t=0$, 7,595 graphs) | 1,977 | $R \le 1/100000$ | 1,977 | 0 | **0** | 120,981 |
+| $N=11, B=10$ ($j=0, t=1$, 7,595 graphs) | 27,114 | $R \le 1/100000$ | 27,114 | 0 | **0** | 2,290,116 |
+| **Total Certified Q.E.D.** | **2,326,091** | **$R \le 1/100000$** | **2,325,942** | **149 / 149** | **0** | **122,751,417** |
+
+- **Independent Cross-Audit & Anti-False-Elimination Soundness:** 628/628 cross-layer bit-exact Python `int` matches, 5,200/5,200 exact rational signed-area sum checks ($\sum_{i=1}^9 2\operatorname{Area}_{\text{signed}}(T_i(u)) \equiv +2$), exact $\mathbb{Q}$ Schur determinant identity checks, and reverse soundness tests confirming real dissections survive when $R_{\text{th}} > R(D)$ ($N=8$ at $1/1000$, $N=9$ at $1/20000$, and the real $n=9$ champion $7.26\times 10^{-6}$ at $1/100000$).
+- **Proven Structural Theorem:** *Every global minimizer of $\Delta(9)$ satisfies $j = 0$ ($N=11$) and $t \ge 2$; all edge-to-edge triangulations ($t=0$) and single-T-junction dissections ($t=1$) satisfy $R > 1/100000 > r_*$.*
+
+### Reproducing the Pure-Integer Interval Elimination
+```bash
+g++ -O3 -march=native -std=c++17 -pthread src/cpp/prove_interval_n9.cpp -o prove_interval_n9
+./prove_interval_n9 8 12 100000 500000 results/cert_exact_N8_R100000.jsonl 4 5 0
+./prove_interval_n9 11 12 100000 500000 results/cert_exact_N11_B11_R100000.jsonl 11 11 0
+python src/verify_interval_cert_py.py results/cert_exact_N8_R100000.jsonl 100000 --all
+python src/verify_interval_cert_py.py results/cert_exact_N9_ovf_R100000.jsonl 100000 --resolve-unresolved
+```
 
 ---
 
@@ -137,15 +164,19 @@ To guard against missed basins in cyclic T-junction or multi-modal topologies (>
 │   ├── minimax.py                             # Multi-start L2 + Trust-Region SLP minimax solver
 │   ├── audit_record.py                        # Zero-shared-code SymPy Polygon audit & plotting
 │   ├── make_comparison_figure.py              # Side-by-side comparison figure generator
+│   ├── verify_interval_cert_py.py             # Independent arbitrary-precision Python int verifier & overflow resolver
 │   └── cpp/
 │       ├── test_enum_triangulations.cpp       # Exact OEIS A000109 maximal planar graph verifier
 │       ├── search_n9_exhaustive.cpp           # Multithreaded C++17 exhaustive skeleton enumerator + LM screener
-│       └── rescan_deep32.cpp                  # 40-start cyclic & deep anti-miss C++ re-scanner
+│       ├── rescan_deep32.cpp                  # 40-start cyclic & deep anti-miss C++ re-scanner
+│       └── prove_interval_n9.cpp              # 128-bit integer 7D Schur-complement interval prover (uint64 dyadic depth guard)
 ├── tests/
 │   └── test_verifier.py                       # 9 adversarial cheat-detection unit tests
 └── results/
     ├── EXACT_ALGEBRAIC_CERTIFICATE_DEG15_7p26e-6.json
     ├── FIXED_TOPOLOGY_MINIMAX_PROOF_CERT.json
+    ├── ROUTE2_EXACT_LOWER_BOUND_SUMMARY.json  # Summary of 2,326,091 Q.E.D. pure-integer topology eliminations
+    ├── cert_exact_*.jsonl / resolved_py_*.jsonl # Full N=8, N=11(B=11) + all 149 Python int overflow certs
     ├── baseline_n9_tilted_strip.json
     ├── WORLD_RECORD_CERTIFIED_*.json          # Curated top certified configurations
     └── figures/                               # Comparison & certified dissection figures
@@ -161,10 +192,17 @@ python src/polish_cpp_hits.py results/cpp_hits_N11_B8to11.jsonl
 
 ---
 
+## Acknowledgments & AI Tool Disclosure
+
+AI coding and mathematical-reasoning assistants were used during exploratory search, C++17/Python verifier implementation, and documentation drafting. Every mathematical claim, algebraic certificate, fixed-topology minimax bound, and pure-integer interval exclusion in this repository is deterministically verified with zero floating-point trust by self-contained scripts and reviewed by the author, who takes full responsibility for all results.
+
+---
+
 ## References
 - P. Monsky (1970), *On Dividing a Square Into Triangles*, Amer. Math. Monthly 77(2), 161–164.
 - J.-P. Labbé, G. Rote, G. M. Ziegler (2020), *Area Difference Bounds for Dissections of a Square into an Odd Number of Triangles*, Experimental Mathematics 29(3), 253–275 ([arXiv:1708.02891](https://arxiv.org/abs/1708.02891)).
 - M. Li (2026), *Exact Area-Range Minima in the Quantitative Monsky Problem for Five and Seven Triangles*, [arXiv:2609.22693](https://arxiv.org/abs/2609.22693).
+- W. Ji (2026), *Quantitative Monsky Problem: Doubly-Exponential Upper Bound $\Delta(n) \le \exp(-c \cdot 2^{n/4})$ and Certified Exact Rational Records for $n = 11\ldots 31$*, Zenodo, [10.5281/zenodo.25292557](https://doi.org/10.5281/zenodo.25292557) ([companion repo](https://github.com/wj2007123/quantitative-monsky-doubly-exponential)).
 
 ---
 
@@ -175,11 +213,11 @@ If you use this software, exact algebraic certificates, or dissection coordinate
 ```bibtex
 @software{ji_2026_quantitative_monsky_n9,
   author       = {Ji, Wangkailai},
-  title        = {{Quantitative Monsky Problem (n = 9): Certified 17.54x Improved Upper Bound and Exact Fixed-Topology Minimax Proof}},
+  title        = {{Quantitative Monsky Problem (n = 9): Certified 17.54x Improved Upper Bound, Fixed-Topology Minimax Proof, and Pure-Integer Elimination of 2.33M Topologies}},
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {v1.0.0},
+  version      = {v2.0.0},
   doi          = {10.5281/zenodo.25288391},
   url          = {https://doi.org/10.5281/zenodo.25288391}
 }

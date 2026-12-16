@@ -1,0 +1,174 @@
+{
+  "title": "Exact Integer 7D Multiaffine Interval Global Lower-Bound Certificates for Quantitative Monsky Problem (n = 9)",
+  "status": "MERGED_IN_V2_0_0",
+  "mathematical_method": {
+    "arithmetic": "100% exact 128-bit signed integer (__int128) with explicit dynamic overflow guards + arbitrary-precision Python stdlib int fallback and independent bit-exact cross-verification (ZERO floating-point arithmetic in the proof chain)",
+    "schur_multiaffine_theorem": "For every 9-triangle topology (d = 7 parameters), P_i(u) / D(u) = 2 * area_signed(T_i(u)) where both D(u) and P_1..P_9(u) are strictly multiaffine (degree <= 1 in each parameter), certified via exact 2^7 = 128 dyadic box corners (and <= 16 corners for low-dependency triangles).",
+    "exact_collinear_chain_bijection": "Every collinear T-junction cycle x in int(A, z), z -> (y_1, B) -> ... -> (x, B) is rewritten via the exact smooth bijection x in int(A, B), eliminating 0/0 blow-up singularities on [0,1]^7 without altering the realization set.",
+    "exact_tight_window": "For sum_{i=1}^9 a_i = 1 and R <= 1/R_denom, every triangle satisfies (2*R_denom - 16)/(9*R_denom) <= 2*a_i <= (2*R_denom + 16)/(9*R_denom).",
+    "diagonal_pruning": "Any full square diagonal splits [0,1]^2 into k vs 9-k triangles of area 1/2 each, forcing R >= 1/8 - 1/10 = 1/40 >> 1/R_denom.",
+    "isomorphism_dedup": "D4 hash bucketing followed by exact vertex-bijection isomorphism verification (zero possibility of hash collision dropping any topology).",
+    "dyadic_depth_guard": "64-bit uint64_t dyadic box coordinates with explicit depth <= 62 overflow guard (max depth reached across all 2,326,091 certified cases was 15)."
+  },
+  "champion_upper_bound_reference": {
+    "topology": "cpp_N11_B8_t3_g2431_0 (N=11, B=8, t=3, j=0)",
+    "r_star": "0.00000726005590512509153342794756355581288129388358...",
+    "strictly_below_threshold": "r_star < 1/137000 < 1/100000"
+  },
+  "certified_layers_qed": [
+    {
+      "layer": "N=8 (j=3, B in [4,5])",
+      "oeis_a000109_graphs": 50,
+      "unique_cases": 473,
+      "threshold": "R <= 1/3000 (and R <= 1/100000)",
+      "cpp_128bit_eliminated": 473,
+      "python_int_fallback_eliminated": 0,
+      "unresolved": 0,
+      "exact_7d_boxes_R3000": 172057,
+      "exact_7d_boxes_R100000": 112649,
+      "cpp_seconds_R100000": 0.06,
+      "independent_python_bit_exact_audit": "473/473 (100% of all cases re-proved bit-exact in Python int at both R<=1/3000 and R<=1/100000)",
+      "cert_files": [
+        "results/cert_exact_N8_R3000.jsonl",
+        "results/cert_exact_N8_R100000.jsonl"
+      ]
+    },
+    {
+      "layer": "N=9 (j=2, B in [4,7])",
+      "oeis_a000109_graphs": 233,
+      "unique_cases": 77208,
+      "threshold": "R <= 1/50000 (and R <= 1/100000)",
+      "cpp_128bit_eliminated": 77207,
+      "python_int_fallback_eliminated": 1,
+      "unresolved": 0,
+      "exact_7d_boxes_R50000": 7229854,
+      "exact_7d_boxes_R100000": 7226148,
+      "cpp_seconds_R50000": 6.85,
+      "python_fallback_seconds_R50000": 2.01,
+      "independent_python_bit_exact_audit": "55/55 bit-exact match (top-5 hardest + 10 cyclic + 40 random) + 10/10 exact Q Schur identity checks",
+      "cert_files": [
+        "results/cert_exact_N9_ALL_R50000.jsonl",
+        "results/cert_exact_N9_ALL_R100000.jsonl",
+        "results/cert_exact_N9_ovf_R100000.jsonl",
+        "results/resolved_py_N9.jsonl"
+      ]
+    },
+    {
+      "layer": "N=10 (j=1, B in [4,9])",
+      "oeis_a000109_graphs": 1249,
+      "unique_cases": 2219319,
+      "threshold": "R <= 1/100000",
+      "slices": [
+        {
+          "B": "8..9",
+          "unique_cases": 52026,
+          "cpp_elim": 52026,
+          "py_fallback": 0,
+          "unresolved": 0,
+          "boxes": 6390802,
+          "cpp_s": 3.63
+        },
+        {
+          "B": "7",
+          "unique_cases": 236176,
+          "cpp_elim": 236167,
+          "py_fallback": 9,
+          "unresolved": 0,
+          "boxes": 23196343,
+          "cpp_s": 13.73,
+          "py_s": 3.42
+        },
+        {
+          "B": "6",
+          "unique_cases": 544751,
+          "cpp_elim": 544698,
+          "py_fallback": 53,
+          "unresolved": 0,
+          "boxes": 36275537,
+          "cpp_s": 69.61,
+          "py_s": 13.52
+        },
+        {
+          "B": "5",
+          "unique_cases": 775115,
+          "cpp_elim": 775042,
+          "py_fallback": 73,
+          "unresolved": 0,
+          "boxes": 31644145,
+          "cpp_s": 186.72,
+          "py_s": 204.02
+        },
+        {
+          "B": "4",
+          "unique_cases": 611251,
+          "cpp_elim": 611238,
+          "py_fallback": 13,
+          "unresolved": 0,
+          "boxes": 15494696,
+          "cpp_s": 188.39,
+          "py_s": 294.14
+        }
+      ],
+      "cpp_128bit_eliminated": 2219171,
+      "python_int_fallback_eliminated": 148,
+      "unresolved": 0,
+      "exact_7d_boxes_total": 113001523,
+      "independent_python_bit_exact_audit": "45/45 bit-exact match on B=8..9 + 148/148 fallback cases certified in Python int + 35/35 exact Q Schur identity checks",
+      "cert_files": [
+        "results/cert_exact_N10_B8_9_R100000.jsonl",
+        "results/cert_exact_N10_B7_R100000.jsonl",
+        "results/cert_exact_N10_B6_R100000.jsonl",
+        "results/cert_exact_N10_B5_R100000.jsonl",
+        "results/cert_exact_N10_B4_R100000.jsonl",
+        "results/resolved_py_N10_B7.jsonl",
+        "results/resolved_py_N10_B6.jsonl",
+        "results/resolved_py_N10_B5.jsonl",
+        "results/resolved_py_N10_B4.jsonl"
+      ]
+    },
+    {
+      "layer": "N=11 (j=0, B=11, t=0 \u2014 all remaining simplicial triangulations)",
+      "oeis_a000109_graphs": 7595,
+      "unique_cases": 1977,
+      "threshold": "R <= 1/100000",
+      "cpp_128bit_eliminated": 1977,
+      "python_int_fallback_eliminated": 0,
+      "unresolved": 0,
+      "exact_7d_boxes_total": 120981,
+      "cpp_seconds": 1.19,
+      "independent_python_bit_exact_audit": "55/55 bit-exact match in Python int",
+      "cert_files": [
+        "results/cert_exact_N11_B11_R100000.jsonl"
+      ]
+    },
+    {
+      "layer": "N=11 (j=0, B=10, t=1 \u2014 all 1-T-junction zero-interior dissections)",
+      "oeis_a000109_graphs": 7595,
+      "unique_cases": 27114,
+      "threshold": "R <= 1/100000",
+      "cpp_128bit_eliminated": 27114,
+      "python_int_fallback_eliminated": 0,
+      "unresolved": 0,
+      "exact_7d_boxes_total": 2290116,
+      "cpp_seconds": 2.99,
+      "cert_files": [
+        "results/cert_exact_N11_B10_R100000.jsonl"
+      ]
+    }
+  ],
+  "totals_proven_qed": {
+    "total_unique_topologies_certified": 2326091,
+    "cpp_128bit_eliminated": 2325942,
+    "python_int_fallback_eliminated": 149,
+    "total_unresolved": 0,
+    "total_exact_7d_boxes_at_R100000": 122751417
+  },
+  "anti_false_elimination_soundness_tests": [
+    "N=8 at R <= 1/1000: real valid dissections (R=0.0006815, 0.0009616) correctly SURVIVED (NOT falsely eliminated).",
+    "N=9 at R <= 1/20000: real valid dissection (R=0.00005624) correctly SURVIVED (NOT falsely eliminated)."
+  ],
+  "remaining_frontier_for_complete_global_optimality_of_n9": {
+    "remaining_slices": "N=11 (j=0), B in {4, 5, 6, 7, 8, 9} (equivalently t in {2, 3, 4, 5, 6, 7})",
+    "notes": "Every global minimizer of Delta(9) is now rigorously proven to satisfy j = 0 (zero free interior vertices) and t >= 2 (at least two interior T-junctions)."
+  }
+}

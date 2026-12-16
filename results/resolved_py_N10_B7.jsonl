@@ -1,0 +1,9 @@
+{"id": 81584, "N": 10, "B": 7, "t": 2, "j": 1, "is_cyclic": false, "cpp_status": "OVERFLOW_GUARD", "py_status": "ELIMINATED", "py_boxes": 1457, "py_max_depth": 12}
+{"id": 82561, "N": 10, "B": 7, "t": 2, "j": 1, "is_cyclic": false, "cpp_status": "OVERFLOW_GUARD", "py_status": "ELIMINATED", "py_boxes": 2729, "py_max_depth": 12}
+{"id": 126152, "N": 10, "B": 7, "t": 2, "j": 1, "is_cyclic": false, "cpp_status": "OVERFLOW_GUARD", "py_status": "ELIMINATED", "py_boxes": 1063, "py_max_depth": 13}
+{"id": 127179, "N": 10, "B": 7, "t": 2, "j": 1, "is_cyclic": false, "cpp_status": "OVERFLOW_GUARD", "py_status": "ELIMINATED", "py_boxes": 1371, "py_max_depth": 12}
+{"id": 135417, "N": 10, "B": 7, "t": 2, "j": 1, "is_cyclic": false, "cpp_status": "OVERFLOW_GUARD", "py_status": "ELIMINATED", "py_boxes": 1943, "py_max_depth": 12}
+{"id": 143379, "N": 10, "B": 7, "t": 2, "j": 1, "is_cyclic": false, "cpp_status": "OVERFLOW_GUARD", "py_status": "ELIMINATED", "py_boxes": 11009, "py_max_depth": 15}
+{"id": 145780, "N": 10, "B": 7, "t": 2, "j": 1, "is_cyclic": false, "cpp_status": "OVERFLOW_GUARD", "py_status": "ELIMINATED", "py_boxes": 6841, "py_max_depth": 15}
+{"id": 160261, "N": 10, "B": 7, "t": 2, "j": 1, "is_cyclic": false, "cpp_status": "OVERFLOW_GUARD", "py_status": "ELIMINATED", "py_boxes": 537, "py_max_depth": 12}
+{"id": 206495, "N": 10, "B": 7, "t": 2, "j": 1, "is_cyclic": false, "cpp_status": "OVERFLOW_GUARD", "py_status": "ELIMINATED", "py_boxes": 2575, "py_max_depth": 12}

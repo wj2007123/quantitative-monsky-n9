@@ -1,4 +1,4 @@
-# 定量 Monsky 问题（$n = 9$）：经精确认证的 $17.54\times$ 上界突破
+# 定量 Monsky 问题（$n = 9$）：经精确认证的 $17.54\times$ 上界突破、固定拓扑极小极大与 233 万拓扑纯整数严格排除
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25288391.svg)](https://doi.org/10.5281/zenodo.25288391)
 
@@ -6,7 +6,7 @@
 
 ![新旧世界纪录构型对比图](results/figures/world_record_comparison.png)
 
-本项目针对离散几何开放问题——**定量 Monsky 问题（Quantitative Monsky Problem）的 $n = 9$ 情形**——给出了经过**零浮点信任纯代数认证**的新上界、**固定拓扑精确极小极大与面积刚性证明**，以及覆盖全部 4 个骨架层（$N=8,9,10,11$，共 742 万个唯一拓扑）的 C++ 多线程枚举筛查代码。
+本项目针对离散几何开放问题——**定量 Monsky 问题（Quantitative Monsky Problem）的 $n = 9$ 情形**——给出了经过**零浮点信任纯代数认证**的新上界、**固定拓扑精确极小极大与面积刚性证明**，以及 **`v2.0.0` 新增的 100% 零浮点纯整数 7D 区间严格下界证明**（严密排除 2,326,091 个非同构拓扑，证死 $j=0$ 且 $t \ge 2$）。
 
 ---
 
@@ -29,7 +29,25 @@ $$\Delta(9) \le r_* = \mathbf{0.000007260055905125091533427947563555812881293883
 | 最小多项式 | $\mathbb{Q}$ 上不可约 4 次多项式 | **$\mathbb{Q}$ 上不可约 15 次多项式 $P_{15}(r)$** |
 | 固定拓扑极小极大 | 严格证明精确最优 ($r_9$) | **精确有理区间严格证明精确最优 ($r_*$) 及唯一面积向量刚性** |
 
-> **严谨性声明**：上界 $\Delta(9) \le r_*$ 与 `cpp_N11_B8_t3_g2431_0` 固定拓扑内的精确极小极大及面积向量刚性定理均为 **100% 零浮点信任的严格数学证明**；而全局最优性 $\Delta(9) = r_*$ 是基于全部 4 层 **7,423,801** 个唯一拓扑筛查及 **40 起点防漏网重扫**建立的强计算猜想（严格证明全局下界 $\Delta(9) \ge r_*$ 需在 7 维参数空间进行全局精确区间排除）。
+> **严谨性声明（v2.0.0）**：以下三项核心结果均为 **100% 零浮点信任的严格数学证明**：（1）上界 $\Delta(9) \le r_* = 7.2600559\ldots \times 10^{-6}$（较 `arXiv:2609.22693` 提升 17.54 倍）；（2）`cpp_N11_B8_t3_g2431_0` 固定拓扑内的精确极小极大与面积向量刚性定理；（3）**`v2.0.0` 新增**：纯整数 7D Schur 补多仿射区间严格排除 **2,326,091** 个非同构拓扑（覆盖全部 $N=8$、$N=9$、$N=10$ 以及 $N=11, t\in\{0,1\}$），**严格证死定量 Monsky 问题 $n=9$ 的任意全局最优解必满足 $j=0$（$N=11$，零自由内部顶点）且 $t \ge 2$（至少 2 个内部 T-junction），一切普通三角剖分（$t=0$）严格次优**。距离彻底终结 $\Delta(9) = r_*$ 仅剩最后前沿 $N=11, B\in\{4..9\}$（$t\in\{2..7\}$）。
+
+---
+
+## 纯整数精确全局下界排除定理（`v2.0.0` 新增）
+
+我们基于 **128-bit 整数（`__int128`）7D 多仿射 Schur 补区间证明引擎**（`src/cpp/prove_interval_n9.cpp`，含 `uint64_t` 深度 62 安全防护与共线 T-junction 链精确双射化简）+ **独立纯 Python 任意精度 `int` 兜底与逐比特交叉验证器**（`src/verify_interval_cert_py.py`），在零浮点、零未决标准下严格排除了 **2,326,091 个唯一拓扑**（**122,751,417 个精确 7D 二进盒**）：
+
+| 已证死骨架层 (OEIS A000109) | 唯一拓扑数 | 严格阈值 | C++ 128-bit 排除 | Python `int` 兜底 | 未决数 | 精确 7D 盒子总数 |
+|---|---:|---|---:|---:|---:|---:|
+| $N=8$ ($j=3, B\in\{4,5\}$, 50 图) | 473 | $R \le 1/3000$ 及 $1/100000$ | 473 | 0 | **0** | 112,649 |
+| $N=9$ ($j=2, B\in\{4..7\}$, 233 图) | 77,208 | $R \le 1/50000$ 及 $1/100000$ | 77,207 | 1 / 1 | **0** | 7,226,148 |
+| $N=10$ ($j=1, B\in\{4..9\}$, 1,249 图) | 2,219,319 | $R \le 1/100000$ | 2,219,171 | 148 / 148 | **0** | 113,001,523 |
+| $N=11, B=11$ ($j=0, t=0$, 7,595 图) | 1,977 | $R \le 1/100000$ | 1,977 | 0 | **0** | 120,981 |
+| $N=11, B=10$ ($j=0, t=1$, 7,595 图) | 27,114 | $R \le 1/100000$ | 27,114 | 0 | **0** | 2,290,116 |
+| **总计 Q.E.D.** | **2,326,091** | **$R \le 1/100000$** | **2,325,942** | **149 / 149** | **0** | **122,751,417** |
+
+- **独立交叉审计与防误杀验证**：跨层 628/628 纯 Python `int` 逐比特复核一致、5,200/5,200 精确有向面积和恒等于 `+2`、$\mathbb{Q}$ 上 Schur 补恒等式全过；反向防误杀测试确认真实解在 $R_{\text{th}} > R(D)$ 时均正常存活不被误杀（$N=8$ 于 $1/1000$、$N=9$ 于 $1/20000$、真实 $n=9$ 冠军 `7.26e-6` 于 $1/100000$）。
+- **已 Q.E.D. 严格结构定理**：*定量 Monsky 问题 $n=9$ 的任意全局最优解必满足 $j=0$（$N=11$）且 $t \ge 2$；所有无 T-junction 普通三角剖分（$t=0$）与单 T-junction 剖分（$t=1$）均严格满足 $R > 1/100000 > r_*$。*
 
 ---
 
@@ -127,15 +145,19 @@ P_15(r) = 1762174503485440 r^15 + 9384905784950784 r^14 - 1450028572016640 r^13
 │   ├── minimax.py                             # 多起点 L2 + 信任域序列线性规划（TR-SLP）极小极大求解器
 │   ├── audit_record.py                        # 零共享代码 SymPy Polygon 独立几何复核与绘图
 │   ├── make_comparison_figure.py              # 新旧纪录对比图生成脚本
+│   ├── verify_interval_cert_py.py             # 独立纯 Python 任意精度整数区间验证与溢出兜底器
 │   └── cpp/
 │       ├── test_enum_triangulations.cpp       # OEIS A000109 极大平面图精确枚举验证
 │       ├── search_n9_exhaustive.cpp           # C++17 多线程全层骨架枚举与 LM 筛选器
-│       └── rescan_deep32.cpp                  # 40 起点循环 T-junction 与高潜力层防漏网重扫器
+│       ├── rescan_deep32.cpp                  # 40 起点循环 T-junction 与高潜力层防漏网重扫器
+│       └── prove_interval_n9.cpp              # 128-bit 整数 7D Schur 补区间严格下界证明引擎（uint64 深度防护）
 ├── tests/
 │   └── test_verifier.py                       # 9 项对抗性防作弊单元测试
 └── results/
     ├── EXACT_ALGEBRAIC_CERTIFICATE_DEG15_7p26e-6.json
     ├── FIXED_TOPOLOGY_MINIMAX_PROOF_CERT.json
+    ├── ROUTE2_EXACT_LOWER_BOUND_SUMMARY.json  # 2,326,091 拓扑纯整数严格排除总汇总证书
+    ├── cert_exact_*.jsonl / resolved_py_*.jsonl # N=8、N=11(B=11) 全量及全部 149 例 Python 兜底证书
     ├── baseline_n9_tilted_strip.json
     ├── WORLD_RECORD_CERTIFIED_*.json          # 精选精确认证构型（含冠军、亚军及各层最优）
     └── figures/                               # 对比图与各层优胜构型可视化
@@ -143,10 +165,17 @@ P_15(r) = 1762174503485440 r^15 + 9384905784950784 r^14 - 1450028572016640 r^13
 
 ---
 
+## 致谢与 AI 辅助说明
+
+本项目在探索、C++17/Python 验证代码实现及文档润色过程中使用了 AI 编程与数学推理辅助工具。仓库中全部数学定理、纯代数证书、固定拓扑极小极大界及 232.6 万拓扑纯整数区间排除证明均由所附确定性脚本在零浮点信任下独立验真，并经作者逐项审阅确认；作者对全部数学结论负完全责任。
+
+---
+
 ## 参考文献
 - P. Monsky (1970), *On Dividing a Square Into Triangles*, Amer. Math. Monthly 77(2), 161–164.
 - J.-P. Labbé, G. Rote, G. M. Ziegler (2020), *Area Difference Bounds for Dissections of a Square into an Odd Number of Triangles*, Experimental Mathematics 29(3), 253–275 ([arXiv:1708.02891](https://arxiv.org/abs/1708.02891)).
 - M. Li (2026), *Exact Area-Range Minima in the Quantitative Monsky Problem for Five and Seven Triangles*, [arXiv:2609.22693](https://arxiv.org/abs/2609.22693).
+- W. Ji (2026), *Quantitative Monsky Problem: Doubly-Exponential Upper Bound $\Delta(n) \le \exp(-c \cdot 2^{n/4})$ and Certified Exact Rational Records for $n = 11\ldots 31$*, Zenodo, [10.5281/zenodo.25292557](https://doi.org/10.5281/zenodo.25292557)（[姊妹仓库](https://github.com/wj2007123/quantitative-monsky-doubly-exponential)）。
 
 ---
 
@@ -157,11 +186,11 @@ P_15(r) = 1762174503485440 r^15 + 9384905784950784 r^14 - 1450028572016640 r^13
 ```bibtex
 @software{ji_2026_quantitative_monsky_n9,
   author       = {Ji, Wangkailai},
-  title        = {{Quantitative Monsky Problem (n = 9): Certified 17.54x Improved Upper Bound and Exact Fixed-Topology Minimax Proof}},
+  title        = {{Quantitative Monsky Problem (n = 9): Certified 17.54x Improved Upper Bound, Fixed-Topology Minimax Proof, and Pure-Integer Elimination of 2.33M Topologies}},
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {v1.0.0},
+  version      = {v2.0.0},
   doi          = {10.5281/zenodo.25288391},
   url          = {https://doi.org/10.5281/zenodo.25288391}
 }
