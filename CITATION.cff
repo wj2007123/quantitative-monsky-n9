@@ -3,16 +3,20 @@ title: "Quantitative Monsky Problem (n = 9): Certified 17.54x Improved Upper Bou
 message: "If you use this software, exact certificates, or dissection coordinates in your research, please cite it as below."
 type: software
 authors:
-  - name: "zjuJwkl (wj2007123)"
+  - family-names: "Ji"
+    given-names: "Wangkailai"
+    affiliation: "Zhejiang University"
+doi: "10.5281/zenodo.25288391"
 repository-code: "https://github.com/wj2007123/quantitative-monsky-n9"
-url: "https://github.com/wj2007123/quantitative-monsky-n9"
+url: "https://doi.org/10.5281/zenodo.25288391"
 license: MIT
-version: "1.0.0"
+version: "v1.0.0"
 date-released: "2026-12-16"
 keywords:
   - Monsky theorem
   - quantitative Monsky problem
   - discrete geometry
+  - computational geometry
   - triangle dissection
   - computer-assisted proof
   - exact algebraic certification
