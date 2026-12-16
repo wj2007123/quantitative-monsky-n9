@@ -1,0 +1,33 @@
+# Compiled binaries & build artifacts
+*.exe
+*.o
+*.obj
+*.so
+*.dll
+*.pyd
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Locally downloaded reference papers (not redistributed)
+docs/
+
+# Large intermediate search checkpoints & raw hit dumps
+results/*.jsonl
+results/wave*_leaderboard.json
+results/WORLD_RECORD_CERTIFIED_*.json
+!results/WORLD_RECORD_CERTIFIED_cpp_N11_B8_t3_g2431_0.json
+!results/WORLD_RECORD_CERTIFIED_cpp_N11_B7_t4_g1981_4.json
+!results/WORLD_RECORD_CERTIFIED_cpp_N10_B6_t3_g590_0.json
+!results/WORLD_RECORD_CERTIFIED_cpp_N10_B7_t2_g245_1.json
+!results/WORLD_RECORD_CERTIFIED_cpp_N9_B5_t2_g112_0.json
+!results/WORLD_RECORD_CERTIFIED_bent_j1_5_2_mpmmp_mp.json
+!results/WORLD_RECORD_CERTIFIED_t7p2_topcap_pmpmmp.json
+
+# OS metadata
+.DS_Store
+Thumbs.db

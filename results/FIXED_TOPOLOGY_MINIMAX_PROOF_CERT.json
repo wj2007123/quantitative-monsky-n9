@@ -1,0 +1,89 @@
+{
+  "theorem": "Fixed-topology exact minimax & area-vector rigidity for cpp_N11_B8_t3_g2431_0",
+  "threshold_R0": "1/20000",
+  "u3_geometric_lower_bound": "19991/70009",
+  "u3_unique_root_bracket": [
+    "639/2000",
+    "647/2000"
+  ],
+  "left_exclusion_subintervals": 10,
+  "right_exclusion_subintervals": 26,
+  "dFA_du3_enclosure": [
+    -2.0468523024396617,
+    -1.9176491267459712
+  ],
+  "centered_gradients_9": [
+    {
+      "triangle": "T1",
+      "level": "L",
+      "sign": "+",
+      "lo": 3.9821021355268242,
+      "hi": 5.164299415410297
+    },
+    {
+      "triangle": "T2",
+      "level": "L",
+      "sign": "+",
+      "lo": 3.9821021355268242,
+      "hi": 5.164299415410297
+    },
+    {
+      "triangle": "T3",
+      "level": "H",
+      "sign": "-",
+      "lo": -3.782555748230782,
+      "hi": -2.7117214422165636
+    },
+    {
+      "triangle": "T4",
+      "level": "H",
+      "sign": "-",
+      "lo": -2.823483887834954,
+      "hi": -0.23874744753529514
+    },
+    {
+      "triangle": "T5",
+      "level": "H",
+      "sign": "-",
+      "lo": -7.9919110550422845,
+      "hi": -6.0680491423289356
+    },
+    {
+      "triangle": "T6",
+      "level": "L",
+      "sign": "+",
+      "lo": 5.217444251769218,
+      "hi": 6.288278557783436
+    },
+    {
+      "triangle": "T7",
+      "level": "L",
+      "sign": "+",
+      "lo": 0.5538126944654344,
+      "hi": 5.579557851497388
+    },
+    {
+      "triangle": "T8",
+      "level": "H",
+      "sign": "-",
+      "lo": -1.8080166087508647,
+      "hi": -0.08072392457605397
+    },
+    {
+      "triangle": "T9",
+      "level": "H",
+      "sign": "-",
+      "lo": -6.051404798916005,
+      "hi": -4.536194284793955
+    }
+  ],
+  "G_equal_area_enclosure": [
+    1.4502644639090141e-05,
+    1.450264463909015e-05
+  ],
+  "dG_dr_extremal_ray_enclosure": [
+    -2.4952635665305434,
+    -1.5150484712723113
+  ],
+  "certified_exact_rational_intervals": true
+}
